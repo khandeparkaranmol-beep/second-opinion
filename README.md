@@ -1,14 +1,14 @@
 # Second Opinion
 
-**Paste any AI answer. It fact-checks it claim by claim, flags the one or two things that are wrong or unverifiable — each with the source — and never bluffs.**
+Paste an AI answer to check its factual claims individually. Each verdict shows the supporting evidence when available. The evaluator measures false flags, confidence calibration, and how often the checker gives a definite answer to an unknowable claim.
 
-The point: a model can't catch its own confident mistakes. Self-checking shares the same
-blind spots, and a prompt can't fetch the real source to prove the model wrong. So Second
-Opinion does the three things a prompt structurally can't:
+**Illustrative input:** “The Eiffel Tower is in Paris. Eight times seven is 54. Our internal survey yesterday had 413 responses.”
 
-1. **Retrieve external evidence** — go to real sources the model didn't generate.
-2. **Judge independently** — a separate checker grades the claim, not the author grading its own homework.
-3. **Calibrate** — confidence is mapped to honest verdicts, because models say "95% sure" on things that are 60% true.
+| Claim | What a reviewer should see |
+| --- | --- |
+| The Eiffel Tower is in Paris. | Supported when a reliable source confirms the location. |
+| Eight times seven is 54. | Contradicted. The arithmetic gives 56. |
+| Our internal survey had 413 responses. | Unverified without access to the survey. |
 
 ## The experience
 
@@ -227,5 +227,4 @@ python -m second_opinion.answereval benchmark/answers_generated.jsonl
 
 ## Status
 
-Early scaffold. The core pipeline runs in mock mode today. Next: wire real retrieval and a
-calibration set so the verdicts are measured, not asserted.
+The source includes an offline demo with canned responses and an Anthropic-backed verifier with web search. Live verification requires your own API key. Benchmark results and their limits are described above.
